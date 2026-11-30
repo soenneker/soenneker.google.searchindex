@@ -45,6 +45,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Google.IndexingService" Version="11.0.2452" />
-        <PackageReference Include="Soenneker.Utils.Method" Version="11.0.478" />
+        <PackageReference Include="Soenneker.Utils.Method" Version="11.0.479" />
     </ItemGroup>
 </Project>

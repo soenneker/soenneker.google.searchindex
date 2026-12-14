@@ -60,7 +60,8 @@ public sealed class GoogleSearchIndexUtil : IGoogleSearchIndexUtil
         }
         catch (GoogleApiException e) when (e.HttpStatusCode == HttpStatusCode.NotFound)
         {
-            _logger.LogDebug(e, "No indexing notification metadata exists for {Uri}", jobUrl);
+            if (_logger.IsEnabled(LogLevel.Debug))
+                _logger.LogDebug(e, "No indexing notification metadata exists for {Uri}", jobUrl);
             return null;
         }
     }

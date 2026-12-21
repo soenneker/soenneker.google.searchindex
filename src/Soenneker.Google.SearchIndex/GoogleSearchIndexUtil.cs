@@ -7,7 +7,7 @@ using Google.Apis.Indexing.v3;
 using Google.Apis.Indexing.v3.Data;
 using Microsoft.Extensions.Logging;
 using Soenneker.Google.IndexingService.Abstract;
-using Soenneker.Utils.Method;
+using System;
 using Soenneker.Extensions.ValueTask;
 using Soenneker.Extensions.Task;
 
@@ -16,6 +16,9 @@ namespace Soenneker.Google.SearchIndex;
 /// <inheritdoc cref="IGoogleSearchIndexUtil" />
 public sealed class GoogleSearchIndexUtil : IGoogleSearchIndexUtil
 {
+    private static readonly Action<ILogger, string, string, Exception?> _logRequest =
+        LoggerMessage.Define<string, string>(LogLevel.Information, default, "{method} for URI: {uri} ...");
+
     private readonly IGoogleIndexingServiceUtil _googleIndexingServiceUtil;
     private readonly ILogger<GoogleSearchIndexUtil> _logger;
 
@@ -29,7 +32,7 @@ public sealed class GoogleSearchIndexUtil : IGoogleSearchIndexUtil
     {
         global::Google.Apis.Indexing.v3.IndexingService service = await _googleIndexingServiceUtil.Get(fileName, cancellationToken).NoSync();
 
-        _logger.LogInformation("{method} for URI: {uri} ...", MethodUtil.Get(), jobUrl);
+        _logRequest(_logger, nameof(AddUpdateIndex), jobUrl, null);
 
         var requestBody = new UrlNotification
         {
@@ -46,7 +49,7 @@ public sealed class GoogleSearchIndexUtil : IGoogleSearchIndexUtil
     {
         global::Google.Apis.Indexing.v3.IndexingService service = await _googleIndexingServiceUtil.Get(fileName, cancellationToken).NoSync();
 
-        _logger.LogInformation("{method} for URI: {uri} ...", MethodUtil.Get(), jobUrl);
+        _logRequest(_logger, nameof(GetIndexStatus), jobUrl, null);
 
         var metaDataRequest = new UrlNotificationsResource.GetMetadataRequest(service)
         {
